@@ -16,8 +16,18 @@
         table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.88rem; }
         th, td { padding: 12px; text-align: left; border-bottom: 1px solid #334155; }
         th { color: #94a3b8; font-weight: 600; background: #0f172a; }
-        .btn { display: inline-block; background: #0284c7; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-weight: bold; font-size: 0.8rem; border: none; }
+        .btn { display: inline-block; background: #0284c7; color: white; padding: 6px 12px; border-radius: 4px; text-decoration: none; font-weight: bold; font-size: 0.8rem; border: none; cursor: pointer; }
         .btn:hover { background: #0369a1; }
+        .btn-sec { background: #334155; }
+        .btn-sec:hover { background: #475569; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 0.85rem; font-weight: 600; color: #cbd5e1; margin-bottom: 6px; }
+        .form-control { width: 100%; box-sizing: border-box; background: #0f172a; color: #f8fafc; border: 1px solid #334155; border-radius: 6px; padding: 10px 12px; font-size: 0.9rem; }
+        .form-control:focus { outline: none; border-color: #38bdf8; }
+        .form-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+        .alert-success { background: #14532d; border: 1px solid #166534; color: #bbf7d0; padding: 12px 16px; border-radius: 6px; margin-bottom: 18px; font-size: 0.9rem; }
+        .alert-error { background: #450a0a; border: 1px solid #991b1b; color: #fecaca; padding: 12px 16px; border-radius: 6px; margin-bottom: 18px; font-size: 0.9rem; }
+        .field-error { color: #f87171; font-size: 0.8rem; margin-top: 5px; }
         footer { text-align: center; padding: 25px 0; color: #64748b; font-size: 0.8rem; border-top: 1px solid #1e293b; margin-top: 40px; }
     </style>
 </head>
@@ -27,10 +37,17 @@
         <nav>
             <a href="{{ route('pedidos.index') }}" class="{{ request()->routeIs('pedidos.*') ? 'ativo' : '' }}">Pedidos & Cotações</a>
             <a href="{{ route('clientes.index') }}" class="{{ request()->routeIs('clientes.*') ? 'ativo' : '' }}">Clientes & Crédito (1:1)</a>
+            <a href="{{ route('produtos.index') }}" class="{{ request()->routeIs('produtos.*') ? 'ativo' : '' }}">Produtos & Catálogo</a>
         </nav>
     </header>
 
     <main class="container">
+        @if (session('sucesso'))
+            <div class="alert-success">
+                {{ session('sucesso') }}
+            </div>
+        @endif
+
         @yield('conteudo')
     </main>
 

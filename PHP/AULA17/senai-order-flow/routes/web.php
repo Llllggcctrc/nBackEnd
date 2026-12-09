@@ -4,6 +4,7 @@ declare(strict_types=1);
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PedidoController;
 use App\Http\Controllers\ClienteController;
+use App\Http\Controllers\ProdutoController;
 
 // Redirecionamento da Raiz para os Pedidos
 Route::redirect('/', '/pedidos');
@@ -18,3 +19,6 @@ Route::prefix('pedidos')->name('pedidos.')->group(function () {
 Route::prefix('clientes')->name('clientes.')->group(function () {
     Route::get('/', [ClienteController::class, 'index'])->name('index');
 });
+
+// Rotas Seguras de Produtos Industriais (Form Requests + CSRF)
+Route::resource('produtos', ProdutoController::class)->except(['show', 'destroy']);
